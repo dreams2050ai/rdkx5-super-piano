@@ -1,0 +1,22 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python 本地服务与缓存
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 日志与临时文件
+*.log
+logs/
+*.bak
+*.tmp
+
+# 用户私有曲谱 / 录制文件（如需分享示例请手动 git add -f）
+*.mid
+*.midi
