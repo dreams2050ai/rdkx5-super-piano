@@ -8,6 +8,13 @@
 ![Tech](https://img.shields.io/badge/Web%20Bluetooth-BLE%20MIDI-blueviolet.svg)
 ![No Build](https://img.shields.io/badge/build-none-22c55e.svg)
 
+<p align="center">
+  <a href="assets/preview.jpg" target="_blank">
+    <img src="assets/preview.jpg" alt="RDK X5 Super Piano v11 运行效果：五线谱瀑布流与 36 键联动" width="900">
+  </a>
+</p>
+<p align="center"><sub>点击缩略图查看大图 · 五线谱 + 瀑布流 + 36 键联动效果</sub></p>
+
 ---
 
 <a name="中文说明"></a>
@@ -45,20 +52,26 @@ rdkx5-super-piano/
 ├── LICENSE                         # MIT License
 ├── .gitignore
 ├── CHANGELOG.md                    # 版本与改动记录
-└── rdkx5_super_piano_v11.html      # 全部源码（单文件，零依赖，直接运行）
+├── assets/
+│   └── preview.jpg                 # 运行效果缩略图（点击放大）
+└── rdkx5_super_piano_v11.html      # 全部源码（单文件，零依赖，直接拖入浏览器运行）
 ```
 
 ### 快速开始
-1. **下载仓库**，找到 `rdkx5_super_piano_v11.html`。
-2. **启动本地服务**（Web Bluetooth API 要求在 `https://` 或 `http://localhost` 安全上下文中运行；直接双击 `file://` 打开仅能使用键盘/鼠标演奏，无法扫描蓝牙）：
-   ```bash
-   # macOS / Linux / Git Bash
-   python3 -m http.server 8000
-   # Windows (Python Launcher)
-   py -m http.server 8000
-   ```
-3. 使用 **Chrome / Edge** 浏览器访问 `http://localhost:8000/rdkx5_super_piano_v11.html`。
-4. 点击右上角 **「未连接（点击扫描蓝牙）」**，选择你的 BLE MIDI 电子琴即可开始。
+**方式一：直接拖进浏览器（最简单，推荐）**
+1. 从仓库下载 `rdkx5_super_piano_v11.html`（或在 GitHub 文件页点 **Raw** → 右键另存为）。
+2. 把 HTML 文件**直接拖入 Chrome / Edge 窗口**，或双击用 Chrome / Edge 打开，无需安装、无需起服务。
+3. **打开电脑的蓝牙**，点击右上角 **「未连接（点击扫描蓝牙）」**，选择你的 BLE MIDI 电子琴即可开始双向通信。
+4. 若电子琴需要，先在其设置中开启 BLE MIDI 功能；连接后即可边弹边看特效，或用「自动演奏」驱动电子琴发声。
+
+**方式二：本地服务（若浏览器在 `file://` 下限制蓝牙权限时的备选）**
+```bash
+# macOS / Linux / Git Bash
+python3 -m http.server 8000
+# Windows (Python Launcher)
+py -m http.server 8000
+```
+再用 **Chrome / Edge** 访问 `http://localhost:8000/rdkx5_super_piano_v11.html`，开蓝牙后点击右上角扫描连接。
 
 > **提示**：没有实体电子琴也能玩！页面内置 Web Audio 三角波合成器，直接使用电脑键盘（`Z`–`M`、`Q`–`U`、`I`–`P`）或鼠标即可弹奏。
 
@@ -93,7 +106,7 @@ rdkx5-super-piano/
 ### 常见问题排查（可点右上角「📋 调试日志」辅助定位）
 | 现象 | 排查方向 |
 |---|---|
-| 提示 `navigator.bluetooth 不存在` | 必须通过 `http://localhost` 或 `https://` 打开，不要用 `file://` 双击打开 |
+| 提示 `navigator.bluetooth 不存在` | 请使用 Chrome / Edge（Safari、Firefox 不支持 Web Bluetooth）；若 `file://` 直接打开被浏览器安全策略拦截，改用方式二的 `http://localhost` 打开 |
 | `getAvailability() = false` | 系统蓝牙未开启、适配器不可用或驱动异常；先在操作系统设置里打开蓝牙 |
 | 扫描不到电子琴 | 确认琴已开启 **BLE MIDI** 功能（部分型号需在 MIDI/Bluetooth 菜单中显式打开）；设备需Broadcast 标准 BLE MIDI Service UUID；尽量靠近电脑 |
 | 连上了但琴不发声 | 确认右上角 `🔊 MIDI输出:开`；确认琴的 MIDI IN / 音源开关开启；先用鼠标点页面琴键，若页面本身无声请点击页面以解除浏览器自动播放限制 |
@@ -147,13 +160,16 @@ With zero installation required, you can open it in a browser, connect your Blue
 - **Debug Log Drawer**: Inspect live BLE connection events, raw RX/TX hex packets, and keep-alive heartbeats (350-line buffer) with one-click copy.
 
 ### Quick Start
-1. **Clone or download** this repository containing `rdkx5_super_piano_v11.html`.
-2. **Serve via localhost** (Web Bluetooth requires `https://` or `http://localhost`; opening via `file://` disables Bluetooth):
-   ```bash
-   python3 -m http.server 8000
-   ```
-3. Open `http://localhost:8000/rdkx5_super_piano_v11.html` in **Chrome / Edge**.
-4. Click the top-right **Bluetooth button** to scan and pair your BLE MIDI keyboard.
+**Option 1 — Drag & drop (easiest)**
+1. Download `rdkx5_super_piano_v11.html` from this repository.
+2. **Drag the HTML file into a Chrome / Edge window** (or double-click to open it). No install, no local server needed.
+3. **Turn on your PC's Bluetooth**, then click the top-right **Bluetooth button** to scan and pair your BLE MIDI keyboard.
+
+**Option 2 — Local server (fallback if your browser restricts Bluetooth on `file://`)**
+```bash
+python3 -m http.server 8000
+```
+Open `http://localhost:8000/rdkx5_super_piano_v11.html` in **Chrome / Edge**, enable Bluetooth, and click the top-right Bluetooth button.
 
 > **Tip**: No MIDI keyboard? Play directly using your mouse or PC keyboard (`Z`–`M`, `Q`–`U`, `I`–`P`); the built-in Web Audio synth produces sound.
 

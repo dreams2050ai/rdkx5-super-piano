@@ -16,6 +16,10 @@
 - 新增 `.gitignore`、`CHANGELOG.md`。
 - `rdkx5_super_piano_v11.html` 保持原始版本原样归档，未改动核心逻辑。
 
+### 文档补强（2026-12-23）
+- 新增 `assets/preview.jpg` 运行效果缩略图（1200×570，点击可查看大图），嵌入 README 顶部。
+- 修正运行说明：**下载 HTML 后可直接拖入 Chrome/Edge 或双击运行，打开电脑蓝牙即可扫描连接电子琴**；`python -m http.server` 降级为浏览器限制 `file://` 蓝牙权限时的备选方案，中英文说明与排障表同步更新。
+
 ### 后续可选加固项（已记录在 README「已知限制」）
 1. 键盘事件屏蔽 `Ctrl`/`Alt`/`Meta` 组合键，避免快捷键误触音符。
 2. `.mid` 解析预扫描全部音轨的 Tempo (0x51) 事件再计算时间轴。
